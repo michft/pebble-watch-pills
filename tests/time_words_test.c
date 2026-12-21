@@ -67,7 +67,11 @@ int main(void) {
     for (int minute = 0; minute < 60; minute++) {
       char digits[6];
       char expected[6];
-      snprintf(expected, sizeof(expected), "%d\n%d", hour, minute);
+      if (minute == 0) {
+        snprintf(expected, sizeof(expected), "%d", hour);
+      } else {
+        snprintf(expected, sizeof(expected), "%d\n%d", hour, minute);
+      }
       assert(time_digits_format_lines(hour, minute, digits, sizeof(digits)));
       assert(strcmp(digits, expected) == 0);
     }

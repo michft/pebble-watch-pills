@@ -80,10 +80,11 @@ int main(void) {
         watchface_select_timezone(3);
         watchface_render(true, hour, minute);
         assert(text_layer.font == digit_sizes[size]);
-        assert(text_layer.layer.frame.size.h == 2 * digit_sizes[size] + WATCHFACE_DESCENDER_PADDING);
+        int rows = minute == 0 ? 1 : 2;
+        assert(text_layer.layer.frame.size.h == rows * digit_sizes[size] + WATCHFACE_DESCENDER_PADDING);
         assert(text_layer.layer.frame.origin.y >= WATCHFACE_EDGE_MARGIN);
         assert(text_layer.layer.frame.origin.y + text_layer.layer.frame.size.h <= 228 - WATCHFACE_EDGE_MARGIN);
-        assert(strchr(text_layer.text, '\n') != NULL);
+        assert((strchr(text_layer.text, '\n') != NULL) == (minute != 0));
       }
     }
     // Only the digit font for the current size stays loaded.
@@ -97,7 +98,7 @@ int main(void) {
     fire_timer();
     assert(!watchface_feedback_active());
     assert(text_layer.font == digit_sizes[size]);
-    assert(strchr(text_layer.text, '\n') != NULL);
+    assert(text_layer.text[0] >= '0' && text_layer.text[0] <= '9');
     display_settings_set_digits_mask(0);
     watchface_render(true, 8, 6);
     assert(text_layer.font == word_sizes[size]);

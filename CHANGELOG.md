@@ -2,6 +2,11 @@
 
 All published versions are tracked here and as GitHub Releases.
 
+## [0.4.0] - 2026-12-22
+
+- Show only the hour in Digits mode at `:00`. For example, 08:00 shows `8`
+  and midnight shows `0`.
+
 ## [0.3.0] - 2026-10-17
 
 - Change the watch binary version from 0.2 to 0.3. Releases now bump MINOR
