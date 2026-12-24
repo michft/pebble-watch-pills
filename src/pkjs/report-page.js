@@ -270,7 +270,7 @@ function settingsSection(settings, appearance, timeZones) {
     + "<label for=vertical>Vertical</label><select id=vertical>"
     + options([[0, "Top"], [1, "Middle"], [2, "Bottom"]], display.vertical) + "</select></fieldset>"
     + "<fieldset><legend>Watchface</legend>"
-    + "<p class=muted>Digits show the hour (0–23) above the minutes, without leading zeroes. On the hour, only the hour appears.</p>"
+    + "<p class=muted>Digits show the hour (0–23) above the minutes without leading zeroes. At :00, only the hour appears, centred on the screen.</p>"
     + "<label for=font-size>Font size</label>"
     + "<select id=font-size>" + options([[0, "Small"], [1, "Medium"], [2, "Large"]], display.fontSize) + "</select>"
     + "</fieldset>"

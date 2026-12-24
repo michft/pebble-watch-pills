@@ -21,11 +21,12 @@ Words mode follows the watch's 12/24-hour system preference, updates every
 minute, speaks minutes one through nine as `o' one` through `o' nine`, and omits
 minutes at `:00`.
 
-Optional Digits mode shows the hour (0–23) above the minutes without leading
-zeroes. At `:00`, only the hour appears, including `0` at midnight.
-Digits use bold fonts (88, 96, or 104px for Small, Medium, or Large).
-Words retain their existing font sizes. Alignment, colours, timezone switching,
-and reminders work the same in both modes.
+Digits mode shows the hour (0–23) above the minutes (1–59) without leading
+zeroes. At `:00`, only the hour appears, centred on the screen. Midnight shows
+a single `0`. At `:01`, both rows return to the saved alignment.
+Digits use enlarged bold fonts (88, 96, or 104px for Small, Medium, or Large).
+Words retain their existing font sizes. Colours, timezone switching, and
+reminders work the same in both modes.
 
 ## Watch controls
 

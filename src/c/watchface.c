@@ -148,16 +148,17 @@ void watchface_render(bool time_available, int hour, int minute) {
     use_digits = false;
   }
 
+  const bool hour_only = use_digits && minute == 0;
   GRect bounds = layer_get_bounds(window_get_root_layer(s_face.window));
   text_layer_set_font(s_face.layer, use_digits ? digit_font() : word_font());
-  text_layer_set_text_alignment(s_face.layer, horizontal_alignment());
+  text_layer_set_text_alignment(s_face.layer, hour_only ? GTextAlignmentCenter : horizontal_alignment());
   text_layer_set_text_color(s_face.layer, color_for_id(zone->text_color));
   text_layer_set_text(s_face.layer, s_face.text);
   int16_t max_height = bounds.size.h - 2 * WATCHFACE_EDGE_MARGIN;
   int16_t height = padded_text_height(bounds);
   if (height > max_height) height = max_height;
   int16_t y = WATCHFACE_EDGE_MARGIN;
-  if (settings->vertical_alignment == VERTICAL_MIDDLE) {
+  if (hour_only || settings->vertical_alignment == VERTICAL_MIDDLE) {
     y = (bounds.size.h - height) / 2;
   } else if (settings->vertical_alignment == VERTICAL_BOTTOM) {
     y = bounds.size.h - height - WATCHFACE_EDGE_MARGIN;

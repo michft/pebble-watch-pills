@@ -2,10 +2,10 @@
 
 All published versions are tracked here and as GitHub Releases.
 
-## [0.4.0] - 2026-12-22
+## [0.4.0] - 2026-12-24
 
-- Show only the hour in Digits mode at `:00`. For example, 08:00 shows `8`
-  and midnight shows `0`.
+- Centre the hour by itself in Digits mode at `:00`. Midnight shows a single
+  `0`. At 08:01, the saved alignment returns with `8` above `1`.
 
 ## [0.3.0] - 2026-10-17
 
