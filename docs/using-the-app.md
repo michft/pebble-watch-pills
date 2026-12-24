@@ -5,12 +5,14 @@
 Open Number Watch settings in the rePebble phone app. Under **Timezones and colour schemes**, choose **Time display → Words**
 (default) or **Digits** separately for each timezone, then **Save settings**.
 Upgrading preserves the previous shared mode for every existing entry.
-Digits show hours 0–23 on the top row and minutes 0–59 on the bottom row,
-without leading zeroes: 08:06 appears as `8` above `6`, midnight as `0` above `0`.
-Digits always use 24-hour time. Words and reminder times keep following the
-watch's 12/24-hour preference. Digits use enlarged bold fonts to fill most of
-the screen with these two rows. **Font size** still chooses Small, Medium, or
-Large; Words keep their existing sizes. Other settings and controls stay the same.
+
+Digits use 24-hour time without leading zeroes. At 08:00, a single `8` appears
+in the centre of the screen. Midnight shows a single `0`. At 08:01, the saved
+alignment applies again, with `8` above `1`.
+
+**Font size** chooses Small, Medium, or Large. Digits use enlarged bold fonts.
+Words keep their existing sizes and follow the watch's 12/24-hour preference,
+as do reminder times.
 
 ## Configure reminders
 

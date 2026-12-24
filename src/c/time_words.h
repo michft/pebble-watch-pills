@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-/** Formats 24-hour digits on two rows, without leading zeroes: 08:06 -> "8\n6". */
+/** Formats 24-hour digits without leading zeroes, omitting the minute row at :00. */
 bool time_digits_format_lines(int hour, int minute, char *buffer, size_t buffer_size);
 
 /**

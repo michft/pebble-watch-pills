@@ -7,7 +7,9 @@ bool time_digits_format_lines(int hour, int minute, char *buffer, size_t buffer_
   if (buffer == NULL || buffer_size == 0) return false;
   buffer[0] = '\0';
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return false;
-  int written = snprintf(buffer, buffer_size, "%d\n%d", hour, minute);
+  int written = minute == 0
+    ? snprintf(buffer, buffer_size, "%d", hour)
+    : snprintf(buffer, buffer_size, "%d\n%d", hour, minute);
   if (written < 0 || (size_t)written >= buffer_size) {
     buffer[0] = '\0';
     return false;

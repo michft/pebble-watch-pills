@@ -238,7 +238,7 @@ test("clears records older than the selected number of Home calendar days", () =
   }
 });
 
-test("resync preserves the original Home day and selected taken timezone", () => {
+test("resync preserves the original Home day and selected taken timezone", (t) => {
   const handlers = {};
   const event = {
     installId: "watch",
@@ -251,6 +251,7 @@ test("resync preserves the original Home day and selected taken timezone", () =>
     outcome: "taken",
     answeredAt: Date.UTC(2026, 7, 2, 14, 5),
   };
+  t.mock.method(Date, "now", () => event.answeredAt + 60_000);
   let stored = JSON.stringify({
     version: 1,
     events: [event],

@@ -2,6 +2,11 @@
 
 All published versions are tracked here and as GitHub Releases.
 
+## [0.4.0] - 2026-12-24
+
+- Centre the hour by itself in Digits mode at `:00`. Midnight shows a single
+  `0`. At 08:01, the saved alignment returns with `8` above `1`.
+
 ## [0.3.0] - 2026-10-17
 
 - Change the watch binary version from 0.2 to 0.3. Releases now bump MINOR

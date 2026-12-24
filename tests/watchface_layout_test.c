@@ -7,7 +7,7 @@
 #include "watchface.h"
 
 struct Layer { GRect frame; bool hidden; };
-struct TextLayer { Layer layer; GFont font; const char *text; };
+struct TextLayer { Layer layer; GFont font; GTextAlignment alignment; const char *text; };
 struct Window { Layer root; };
 
 static Window window;
@@ -37,7 +37,7 @@ void text_layer_destroy(TextLayer *layer) { (void)layer; }
 Layer *text_layer_get_layer(TextLayer *layer) { return &layer->layer; }
 void text_layer_set_text(TextLayer *layer, const char *text) { layer->text = text; }
 void text_layer_set_font(TextLayer *layer, GFont font) { layer->font = font; }
-void text_layer_set_text_alignment(TextLayer *layer, GTextAlignment alignment) { (void)layer; (void)alignment; }
+void text_layer_set_text_alignment(TextLayer *layer, GTextAlignment alignment) { layer->alignment = alignment; }
 void text_layer_set_text_color(TextLayer *layer, GColor color) { (void)layer; (void)color; }
 void text_layer_set_background_color(TextLayer *layer, GColor color) { (void)layer; (void)color; }
 GSize text_layer_get_content_size(TextLayer *layer) {
@@ -65,6 +65,7 @@ int main(void) {
   fake_persist_clear();
   display_settings_load();
   DisplaySettings *settings = display_settings();
+  settings->horizontal_alignment = HORIZONTAL_RIGHT;
   memcpy(settings->zones[0].label, "SYD NUM", sizeof("SYD NUM"));
   watchface_create(&window);
   const GFont word_sizes[] = {24, 28, 42};
@@ -80,12 +81,25 @@ int main(void) {
         watchface_select_timezone(3);
         watchface_render(true, hour, minute);
         assert(text_layer.font == digit_sizes[size]);
-        assert(text_layer.layer.frame.size.h == 2 * digit_sizes[size] + WATCHFACE_DESCENDER_PADDING);
-        assert(text_layer.layer.frame.origin.y >= WATCHFACE_EDGE_MARGIN);
-        assert(text_layer.layer.frame.origin.y + text_layer.layer.frame.size.h <= 228 - WATCHFACE_EDGE_MARGIN);
-        assert(strchr(text_layer.text, '\n') != NULL);
+        int rows = minute == 0 ? 1 : 2;
+        GRect frame = text_layer.layer.frame;
+        assert(frame.size.h == rows * digit_sizes[size] + WATCHFACE_DESCENDER_PADDING);
+        assert(text_layer.alignment == (minute == 0 ? GTextAlignmentCenter : GTextAlignmentRight));
+        if (minute == 0 || alignment == VERTICAL_MIDDLE) {
+          assert(2 * frame.origin.y + frame.size.h == window.root.frame.size.h);
+        } else if (alignment == VERTICAL_TOP) {
+          assert(frame.origin.y == WATCHFACE_EDGE_MARGIN);
+        } else {
+          assert(frame.origin.y + frame.size.h == window.root.frame.size.h - WATCHFACE_EDGE_MARGIN);
+        }
+        assert((strchr(text_layer.text, '\n') != NULL) == (minute != 0));
       }
     }
+    // The minute row returns without padding either number with a zero.
+    watchface_render(true, 8, 0);
+    assert(strcmp(text_layer.text, "8") == 0);
+    watchface_render(true, 8, 1);
+    assert(strcmp(text_layer.text, "8\n1") == 0);
     // Only the digit font for the current size stays loaded.
     assert(loaded_fonts == 1);
     watchface_render(true, 8, 6);
@@ -97,8 +111,11 @@ int main(void) {
     fire_timer();
     assert(!watchface_feedback_active());
     assert(text_layer.font == digit_sizes[size]);
-    assert(strchr(text_layer.text, '\n') != NULL);
+    assert(text_layer.text[0] >= '0' && text_layer.text[0] <= '9');
     display_settings_set_digits_mask(0);
+    watchface_render(true, 8, 0);
+    assert(text_layer.alignment == GTextAlignmentRight);
+    assert(text_layer.layer.frame.origin.y + text_layer.layer.frame.size.h == 228 - WATCHFACE_EDGE_MARGIN);
     watchface_render(true, 8, 6);
     assert(text_layer.font == word_sizes[size]);
     assert(strcmp(text_layer.text, "8\n6") != 0);
